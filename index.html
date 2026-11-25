@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hanzhuo's Homepage</title>
+<title>Hanzhuo Huang · Research Homepage</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,6 +105,7 @@
     object-fit: cover; border: 1px solid var(--border); background: var(--bg);
   }
   .pub-main { flex: 1; min-width: 0; }
+  .pub-thumb.full-frame { object-fit: contain; background: #142720; }
   .pub-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 6px; }
   .pub-title { font-family: var(--serif); font-weight: 600; font-size: 18.5px; line-height: 1.35; }
   .venue {
@@ -120,7 +121,8 @@
     border-bottom: 1px solid transparent; transition: border-color .15s;
   }
   .pub-links a:hover { border-bottom-color: var(--accent-deep); }
-  .pub-note { margin-top: 22px; font-size: 13px; color: var(--ink-faint); font-style: italic; }
+  #publications h2 { margin-bottom: 4px; }
+  .pub-note { margin-bottom: 20px; font-size: 13px; color: var(--ink-faint); font-style: italic; }
 
   /* Experience */
   .timeline { display: flex; flex-direction: column; }
@@ -149,7 +151,9 @@
     h1 .zh { font-size: 24px; margin-left: 8px; }
     .hero-grid { flex-direction: column-reverse; }
     .portrait { width: 120px; height: 120px; font-size: 42px; }
-    .exp { flex-wrap: wrap; gap: 14px; }
+    .exp { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; }
+    .exp-logo { grid-row: span 2; width: 80px; height: 54px; padding: 8px; }
+    .exp-when { grid-column: 2; }
     .pub { flex-direction: column; align-items: stretch; }
     .pub-thumb { width: 100%; height: 160px; }
     .pub-head { flex-direction: column; gap: 6px; }
@@ -173,15 +177,16 @@
   <div class="wrap hero-grid">
     <div class="hero-text">
       <h1>Hanzhuo Huang<span class="zh">黄涵卓</span></h1>
-      <p class="hero-role">PhD Candidate · ShanghaiTech University</p>
+      <p class="hero-role">PhD Candidate in Computer Science · ShanghaiTech University</p>
       <p class="hero-bio">
-        I work on <strong>image and video diffusion models</strong>, <strong>video world models</strong>,
-        and <strong>3D/4D reconstruction and generation</strong> — building visual generative models that are
-        consistent, controllable, and physically grounded. Currently a research intern on the
-        <strong>Kling Team at Kuaishou</strong>.
+        I work on <strong>diffusion models</strong>, <strong>video world models</strong>, and
+        <strong>3D/4D reconstruction and generation</strong> — with the goal of building world
+        models that let people create, explore, and shape interactive digital worlds.
+        I’m currently a research intern at <strong>Tencent’s Weixin Group</strong> and previously
+        interned with <strong>Kling AI at Kuaishou</strong>.
       </p>
-      <p class="hiring">I will graduate in Summer 2027 and I am actively looking for research positions
-      in world models, 3D vision, and video generation — feel free to reach out!</p>
+      <p class="hiring">I expect to graduate in June 2027 and am looking for research positions in
+        video generation and world models. Feel free to reach out!</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="mailto:huanghanzhuo@shanghaitech.edu.cn">Email</a>
         <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://scholar.google.com/citations?user=VF8FoxcAAAAJ">Google Scholar</a>
@@ -194,19 +199,57 @@
 
 <section id="publications">
   <div class="wrap">
-    <h2>Selected Publications</h2>
+    <h2>Publications</h2>
+    <p class="pub-note">* equal contribution &nbsp;·&nbsp; † corresponding author &nbsp;·&nbsp; ‡ project leader</p>
+
+    <div class="pub">
+      <video class="pub-thumb full-frame" src="assets/twinpo.mp4" aria-label="SFT + TwinPO robot manipulation predictions" autoplay muted loop playsinline></video>
+      <div class="pub-main">
+        <div class="pub-head">
+          <span class="pub-title">A Twin Knows What Pixels Don’t: Video Generators as Physically Grounded Robot World Models</span>
+          <span class="venue">Under Review</span>
+        </div>
+        <p class="pub-authors">Chen Chen, Chaonan Ji, <span class="me">Hanzhuo Huang</span>, Xiaoqiang Liu, Guoxin Zhang, Pengfei Wan</p>
+      </div>
+    </div>
+
+    <div class="pub">
+      <video class="pub-thumb full-frame" src="assets/janusworld.mp4" aria-label="JanusWorld village traversal demo" autoplay muted loop playsinline></video>
+      <div class="pub-main">
+        <div class="pub-head">
+          <span class="pub-title">JanusWorld: Your World Generator is Also a World Memorizer</span>
+          <span class="venue">Under Review</span>
+        </div>
+        <p class="pub-authors">Zhengxuan Wei, <span class="me">Hanzhuo Huang</span>‡, Xinghui Li, Xu Guo, Xunzhi Xiang, Shengbin Guo, Shaofeng Zhang, Qi Fan</p>
+      </div>
+    </div>
 
     <div class="pub">
       <video class="pub-thumb" src="assets/contextmaster.mp4" autoplay muted loop playsinline></video>
       <div class="pub-main">
         <div class="pub-head">
           <span class="pub-title">ContextMaster: Interactive Multi-Shot Video Creation via Fixed-Budget Sparse Context Routing</span>
-          <span class="venue">Preprint</span>
+          <span class="venue">Under Review</span>
         </div>
-        <p class="pub-authors">Xu Guo*, Zhengxuan Wei*, Xinghui Li*, <span class="me">Hanzhuo Huang</span>, Xinyu Liu, Xiangyang Luo, Min Wei, Yiran Zhu, Qiulin Wang, Yulong Xu, Xintao Wang, Pengfei Wan, Qi Fan, Xiangwang Hou</p>
+        <p class="pub-authors">Xu Guo*, Zhengxuan Wei*, Xinghui Li*†, <span class="me">Hanzhuo Huang</span>, Xinyu Liu, Xiangyang Luo, Min Wei, Yiran Zhu, Qiulin Wang, Yulong Xu, Xintao Wang, Pengfei Wan, Qi Fan, Xiangwang Hou†</p>
         <div class="pub-links">
           <a target="_blank" rel="noopener" href="https://guoxu1233.github.io/ContextMaster/">Project Page</a>
           <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2608.04956">arXiv</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <video class="pub-thumb" src="assets/unirecgen.mp4" autoplay muted loop playsinline></video>
+      <div class="pub-main">
+        <div class="pub-head">
+          <span class="pub-title">UniRecGen: Unifying Multi-View 3D Reconstruction and Generation</span>
+          <span class="venue">SIGGRAPH Asia 2026</span>
+        </div>
+        <p class="pub-authors">Zhisheng Huang, Jiahao Chen, Cheng Lin, Chenyu Hu, <span class="me">Hanzhuo Huang</span>, Zhengming Yu, Mengfei Li, Yuheng Liu, Zekai Gu, Zibo Zhao, Yuan Liu, Xin Li, Wenping Wang†</p>
+        <div class="pub-links">
+          <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2604.01479">arXiv</a>
+          <a target="_blank" rel="noopener" href="https://github.com/zsh523/UniRecGen">Code</a>
         </div>
       </div>
     </div>
@@ -244,21 +287,6 @@
     </div>
 
     <div class="pub">
-      <video class="pub-thumb" src="assets/unirecgen.mp4" autoplay muted loop playsinline></video>
-      <div class="pub-main">
-        <div class="pub-head">
-          <span class="pub-title">UniRecGen: Unifying Multi-View 3D Reconstruction and Generation</span>
-          <span class="venue">SIGGRAPH Asia 2026</span>
-        </div>
-        <p class="pub-authors">Zhisheng Huang, Jiahao Chen, Cheng Lin, Chenyu Hu, <span class="me">Hanzhuo Huang</span>, Zhengming Yu, Mengfei Li, Yuheng Liu, Zekai Gu, Zibo Zhao, Yuan Liu, Xin Li, Wenping Wang†</p>
-        <div class="pub-links">
-          <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2604.01479">arXiv</a>
-          <a target="_blank" rel="noopener" href="https://github.com/zsh523/UniRecGen">Code</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub">
       <img class="pub-thumb" src="assets/mvtokenflow.gif" alt="MVTokenFlow">
       <div class="pub-main">
         <div class="pub-head">
@@ -281,6 +309,9 @@
           <span class="venue">NeurIPS 2025</span>
         </div>
         <p class="pub-authors">Sibei Yang†, Ge Zheng, Jiajin Tang, Jiaye Qian, <span class="me">Hanzhuo Huang</span>, Cheng Shi</p>
+        <div class="pub-links">
+          <a target="_blank" rel="noopener" href="https://openreview.net/forum?id=Aiqtzn3Qo2">Paper</a>
+        </div>
       </div>
     </div>
 
@@ -314,7 +345,6 @@
       </div>
     </div>
 
-    <p class="pub-note">* equal contribution &nbsp;·&nbsp; † corresponding author</p>
   </div>
 </section>
 
@@ -323,12 +353,20 @@
     <h2>Experience</h2>
     <div class="timeline">
       <div class="exp">
+        <img class="exp-logo" src="assets/weixin.png" alt="Weixin">
+        <div class="exp-body">
+          <h3>Research Intern · Weixin Group, Tencent</h3>
+          <p class="exp-dir">Code Video Model</p>
+        </div>
+        <span class="exp-when">Oct 2026 — Present</span>
+      </div>
+      <div class="exp">
         <img class="exp-logo" src="assets/kling.png" alt="Kling, Kuaishou">
         <div class="exp-body">
           <h3>Research Intern · Kling Team, Kuaishou</h3>
           <p class="exp-dir">Video world models · Embodied AI</p>
         </div>
-        <span class="exp-when">May 2026 — Present</span>
+        <span class="exp-when">May 2026 — Oct 2026</span>
       </div>
       <div class="exp">
         <img class="exp-logo" src="assets/megvii.png" alt="Megvii">
