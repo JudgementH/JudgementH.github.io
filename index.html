@@ -100,6 +100,7 @@
     padding: 20px 26px 20px 20px; margin-bottom: 14px; transition: all .18s;
   }
   .pub:hover { border-color: var(--accent); box-shadow: 0 2px 12px rgba(217,119,87,.08); }
+  .pub-preview { display: flex; flex-shrink: 0; }
   .pub-thumb {
     flex-shrink: 0; width: 168px; height: 108px; border-radius: 10px;
     object-fit: cover; border: 1px solid var(--border); background: var(--bg);
@@ -201,6 +202,26 @@
   <div class="wrap">
     <h2>Publications</h2>
     <p class="pub-note">* equal contribution &nbsp;·&nbsp; † corresponding author &nbsp;·&nbsp; ‡ project leader</p>
+
+    <div class="pub">
+      <a class="pub-preview" target="_blank" rel="noopener" href="https://nagara214.github.io/video-editing-as-coding/assets/videos/app_film_edit.mp4?v=vol2"
+         aria-label="Watch Film Editing &amp; Post-Production with audio in a new tab" title="Watch full demo with audio">
+        <video class="pub-thumb full-frame" src="https://nagara214.github.io/video-editing-as-coding/assets/videos/app_film_edit.mp4?v=vol2"
+               poster="https://nagara214.github.io/video-editing-as-coding/assets/images/app_film_poster.jpg?v=2" loading="lazy" autoplay muted loop playsinline></video>
+      </a>
+      <div class="pub-main">
+        <div class="pub-head">
+          <span class="pub-title">Video Editing is a Coding Problem: Editing Videos via 3D Scene Programs</span>
+          <span class="venue">Tech Report</span>
+        </div>
+        <p class="pub-authors">Zhengxuan Wei, <span class="me">Hanzhuo Huang</span>‡, Xinghui Li, Xu Guo, Xunzhi Xiang, Zixuan Duan, Yucheng Wang, Qi Fan†</p>
+        <div class="pub-links">
+          <a target="_blank" rel="noopener" href="https://nagara214.github.io/video-editing-as-coding/">Project Page</a>
+          <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.39604">arXiv</a>
+          <a target="_blank" rel="noopener" href="https://github.com/nagara214/video-editing-as-coding">Code</a>
+        </div>
+      </div>
+    </div>
 
     <div class="pub">
       <video class="pub-thumb full-frame" src="assets/twinpo.mp4" aria-label="SFT + TwinPO robot manipulation predictions" autoplay muted loop playsinline></video>
